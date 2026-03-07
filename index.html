@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amoramar — Restaurante Peruano</title>
+    <meta name="description" content="Amoramar, restaurante peruano. Descubre los sabores auténticos del Perú en cada plato. Reserva tu mesa hoy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-inner">
+            <span class="preloader-logo">Amoramar</span>
+            <div class="preloader-bar"><div class="preloader-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header id="navbar">
+        <nav class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="nav-logo-text">Amoramar</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                <li><a href="#galeria" class="nav-link">Galería</a></li>
+                <li><a href="#carta" class="nav-link">Carta</a></li>
+                <li><a href="#horarios" class="nav-link">Horarios</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                <li><a href="#reservar" class="nav-link nav-cta">Reservar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1920&q=80" alt="Interior de restaurante" class="hero-img" loading="eager">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Restaurante Peruano</p>
+            <h1 class="hero-title">Amoramar</h1>
+            <p class="hero-tagline">Donde cada plato cuenta la historia del mar y la tierra peruana</p>
+            <div class="hero-actions">
+                <a href="#carta" class="btn btn-primary">Ver la Carta</a>
+                <a href="#reservar" class="btn btn-outline">Reservar Mesa</a>
+            </div>
+        </div>
+        <a href="#nosotros" class="hero-scroll" aria-label="Scroll">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="section section-about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images">
+                    <div class="about-img-main reveal-left">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Plato de ceviche peruano" loading="lazy">
+                    </div>
+                    <div class="about-img-secondary reveal-left" style="animation-delay: 0.2s">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Interior del restaurante Amoramar" loading="lazy">
+                    </div>
+                </div>
+                <div class="about-text reveal-right">
+                    <span class="section-label">Nuestra Historia</span>
+                    <h2 class="section-title">Un pedazo de Perú <br>en cada bocado</h2>
+                    <p class="about-description">
+                        En <strong>Amoramar</strong> rendimos homenaje a la rica tradición culinaria peruana.
+                        Nuestro nombre nace de la unión entre el <em>amor</em> por la cocina y el <em>mar</em> que
+                        baña las costas del Perú, fuente inagotable de los ingredientes más frescos.
+                    </p>
+                    <p class="about-description">
+                        Cada plato es una celebración de sabores ancestrales preparados con técnicas
+                        contemporáneas. Desde nuestro ceviche, marinado en limón recién exprimido,
+                        hasta nuestro lomo saltado con el wok al punto perfecto — buscamos que cada
+                        visita sea una experiencia inolvidable.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Ingredientes frescos</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">+50</span>
+                            <span class="stat-label">Platos en carta</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">♥</span>
+                            <span class="stat-label">Hecho con amor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Dishes Banner -->
+    <section class="section section-signature">
+        <div class="signature-bg">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&q=80" alt="Comida peruana" loading="lazy">
+            <div class="signature-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="signature-content reveal-up">
+                <span class="section-label section-label-light">Especialidades</span>
+                <h2 class="section-title section-title-light">El sabor del Perú en su máxima expresión</h2>
+                <div class="signature-dishes">
+                    <div class="signature-dish">
+                        <span class="dish-icon">🐟</span>
+                        <h3>Ceviche Clásico</h3>
+                        <p>Pescado fresco marinado en limón con cebolla morada, ají y cilantro</p>
+                    </div>
+                    <div class="signature-dish">
+                        <span class="dish-icon">🥘</span>
+                        <h3>Lomo Saltado</h3>
+                        <p>Lomo fino salteado al wok con tomate, cebolla y papas fritas</p>
+                    </div>
+                    <div class="signature-dish">
+                        <span class="dish-icon">🦐</span>
+                        <h3>Arroz con Mariscos</h3>
+                        <p>Arroz cremoso con langostinos, calamares, mejillones y ají panca</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" class="section section-gallery">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-label">Galería</span>
+                <h2 class="section-title">Nuestro espacio y nuestros platos</h2>
+                <p class="section-subtitle">Un recorrido visual por Amoramar</p>
+            </div>
+            <div class="gallery-filter">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="local">El Local</button>
+                <button class="filter-btn" data-filter="platos">Platos</button>
+                <button class="filter-btn" data-filter="ambiente">Ambiente</button>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item gallery-item-wide" data-category="local">
+                    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900&q=80" alt="Fachada del restaurante" loading="lazy">
+                    <div class="gallery-caption">
+                        <h4>Nuestra Fachada</h4>
+                        <p>Un rincón acogedor en el corazón de la ciudad</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="platos">
+                    <img src="https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=600&q=80" alt="Ceviche peruano" loading="lazy">
+                    <div class="gallery-caption">
+                        <h4>Ceviche Amoramar</h4>
+                        <p>Nuestra versión insignia</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="ambiente">
+                    <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&q=80" alt="Terraza del restaurante" loading="lazy">
+                    <div class="gallery-caption">
+                        <h4>Terraza</h4>
+                        <p>Cenas bajo las estrellas</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="platos">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Lomo saltado" loading="lazy">
+                    <div class="gallery-caption">
+                        <h4>Lomo Saltado</h4>
+                        <p>El clásico peruano</p>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-item-tall" data-category="local">
+                    <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=600&q=80" alt="Interior del restaurante" loading="lazy">
+                    <div class="gallery-caption">
+                        <h4>Salón Principal</h4>
+                        <p>Elegancia y calidez</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="platos">
+                    <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&q=80" alt="Causa limeña" loading="lazy">
+                    <div class="gallery-caption">
+                        <h4>Causa Limeña</h4>
+                        <p>Tradición en capas</p>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="ambiente">
+                    <img src="https://images.unsplash.com/photo-1525268323446-0505b6fe7778?w=600&q=80" alt="Barra del restaurante" loading="lazy">
+                    <div class="gallery-caption">
+                        <h4>Nuestra Barra</h4>
+                        <p>Pisco y cócteles de autor</p>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-item-wide" data-category="platos">
+                    <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=900&q=80" alt="Mesa servida" loading="lazy">
+                    <div class="gallery-caption">
+                        <h4>Para Compartir</h4>
+                        <p>Los mejores momentos se viven en la mesa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu/Carta Section -->
+    <section id="carta" class="section section-menu">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-label">La Carta</span>
+                <h2 class="section-title">Sabores que enamoran</h2>
+                <p class="section-subtitle">Selección de nuestros platos más emblemáticos</p>
+            </div>
+            <div class="menu-tabs">
+                <button class="menu-tab active" data-tab="entradas">Entradas</button>
+                <button class="menu-tab" data-tab="ceviches">Ceviches & Tiraditos</button>
+                <button class="menu-tab" data-tab="fondos">Platos de Fondo</button>
+                <button class="menu-tab" data-tab="postres">Postres</button>
+                <button class="menu-tab" data-tab="bebidas">Bebidas</button>
+            </div>
+
+            <!-- Entradas -->
+            <div class="menu-panel active" id="panel-entradas">
+                <div class="menu-grid">
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Causa Limeña</h3>
+                            <span class="menu-item-price">€12.50</span>
+                        </div>
+                        <p class="menu-item-desc">Papa amarilla prensada rellena de pollo o atún, con palta y salsa huancaína</p>
+                        <span class="menu-item-tag">Popular</span>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Tequeños de Ají de Gallina</h3>
+                            <span class="menu-item-price">€10.00</span>
+                        </div>
+                        <p class="menu-item-desc">Crujientes rollitos rellenos de ají de gallina con salsa criolla</p>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Anticuchos de Corazón</h3>
+                            <span class="menu-item-price">€13.00</span>
+                        </div>
+                        <p class="menu-item-desc">Brochetas de corazón de res marinadas en ají panca, con choclo y papas doradas</p>
+                        <span class="menu-item-tag tag-chef">Chef recomienda</span>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Papa a la Huancaína</h3>
+                            <span class="menu-item-price">€9.50</span>
+                        </div>
+                        <p class="menu-item-desc">Papas cocidas con salsa cremosa de ají amarillo y queso fresco</p>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Empanadas Peruanas</h3>
+                            <span class="menu-item-price">€8.50</span>
+                        </div>
+                        <p class="menu-item-desc">Masa crujiente rellena de carne mechada con pasas, aceitunas y huevo</p>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Choros a la Chalaca</h3>
+                            <span class="menu-item-price">€14.00</span>
+                        </div>
+                        <p class="menu-item-desc">Mejillones frescos con salsa de cebolla, tomate, choclo y limón</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ceviches -->
+            <div class="menu-panel" id="panel-ceviches">
+                <div class="menu-grid">
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Ceviche Clásico</h3>
+                            <span class="menu-item-price">€16.00</span>
+                        </div>
+                        <p class="menu-item-desc">Corvina fresca en leche de tigre, cebolla morada, camote y choclo</p>
+                        <span class="menu-item-tag">Estrella</span>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Ceviche Mixto</h3>
+                            <span class="menu-item-price">€18.50</span>
+                        </div>
+                        <p class="menu-item-desc">Pescado, langostinos, pulpo y calamares en leche de tigre especial</p>
+                        <span class="menu-item-tag tag-chef">Chef recomienda</span>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Ceviche Nikkei</h3>
+                            <span class="menu-item-price">€19.00</span>
+                        </div>
+                        <p class="menu-item-desc">Atún rojo con leche de tigre de maracuyá, sésamo y salsa ponzu</p>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Tiradito de Salmón</h3>
+                            <span class="menu-item-price">€17.00</span>
+                        </div>
+                        <p class="menu-item-desc">Láminas finas de salmón con salsa de ají amarillo y aceite de oliva</p>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Tiradito Rocoto</h3>
+                            <span class="menu-item-price">€17.50</span>
+                        </div>
+                        <p class="menu-item-desc">Pescado blanco con crema de rocoto, cebollín y chalaquita</p>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Leche de Tigre Amoramar</h3>
+                            <span class="menu-item-price">€10.00</span>
+                        </div>
+                        <p class="menu-item-desc">Nuestra leche de tigre servida en copa con trozos de pescado y mariscos</p>
+                        <span class="menu-item-tag">Popular</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platos de Fondo -->
+            <div class="menu-panel" id="panel-fondos">
+                <div class="menu-grid">
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Lomo Saltado</h3>
+                            <span class="menu-item-price">€18.00</span>
+                        </div>
+                        <p class="menu-item-desc">Lomo fino salteado al wok con cebolla, tomate, ají amarillo y papas fritas, acompañado de arroz</p>
+                        <span class="menu-item-tag">Estrella</span>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Ají de Gallina</h3>
+                            <span class="menu-item-price">€15.50</span>
+                        </div>
+                        <p class="menu-item-desc">Pollo desmechado en salsa cremosa de ají amarillo con arroz, papa y aceituna</p>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Arroz con Mariscos</h3>
+                            <span class="menu-item-price">€20.00</span>
+                        </div>
+                        <p class="menu-item-desc">Arroz cremoso con langostinos, calamares, mejillones, pulpo y salsa de ají panca</p>
+                        <span class="menu-item-tag tag-chef">Chef recomienda</span>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Seco de Cordero</h3>
+                            <span class="menu-item-price">€19.50</span>
+                        </div>
+                        <p class="menu-item-desc">Cordero estofado en cilantro y cerveza negra con frijoles y arroz</p>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Tacu Tacu con Lomo</h3>
+                            <span class="menu-item-price">€21.00</span>
+                        </div>
+                        <p class="menu-item-desc">Tortilla de arroz y frijoles con lomo fino y salsa criolla</p>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Pescado a lo Macho</h3>
+                            <span class="menu-item-price">€22.00</span>
+                        </div>
+                        <p class="menu-item-desc">Filete de pescado frito cubierto con salsa de mariscos al ají panca</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Postres -->
+            <div class="menu-panel" id="panel-postres">
+                <div class="menu-grid">
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Suspiro a la Limeña</h3>
+                            <span class="menu-item-price">€8.00</span>
+                        </div>
+                        <p class="menu-item-desc">Manjar blanco con merengue de oporto y canela</p>
+                        <span class="menu-item-tag">Clásico</span>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Picarones</h3>
+                            <span class="menu-item-price">€7.50</span>
+                        </div>
+                        <p class="menu-item-desc">Donuts de camote y zapallo con miel de chancaca</p>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Tres Leches Peruano</h3>
+                            <span class="menu-item-price">€8.50</span>
+                        </div>
+                        <p class="menu-item-desc">Bizcocho esponjoso bañado en tres leches con lúcuma y maracuyá</p>
+                        <span class="menu-item-tag tag-chef">Chef recomienda</span>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Alfajores de Maicena</h3>
+                            <span class="menu-item-price">€6.50</span>
+                        </div>
+                        <p class="menu-item-desc">Galletas de maicena rellenas de manjar blanco y bañadas en azúcar glas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bebidas -->
+            <div class="menu-panel" id="panel-bebidas">
+                <div class="menu-grid">
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Pisco Sour</h3>
+                            <span class="menu-item-price">€10.00</span>
+                        </div>
+                        <p class="menu-item-desc">Pisco quebranta, limón, jarabe, clara de huevo y amargo de angostura</p>
+                        <span class="menu-item-tag">Estrella</span>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Chilcano de Maracuyá</h3>
+                            <span class="menu-item-price">€9.00</span>
+                        </div>
+                        <p class="menu-item-desc">Pisco, jugo de maracuyá, ginger ale y limón</p>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Chicha Morada</h3>
+                            <span class="menu-item-price">€4.50</span>
+                        </div>
+                        <p class="menu-item-desc">Bebida tradicional de maíz morado con piña, canela y clavo</p>
+                        <span class="menu-item-tag">Sin alcohol</span>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Inca Kola</h3>
+                            <span class="menu-item-price">€3.50</span>
+                        </div>
+                        <p class="menu-item-desc">La bebida dorada del Perú</p>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Emoliente</h3>
+                            <span class="menu-item-price">€4.00</span>
+                        </div>
+                        <p class="menu-item-desc">Infusión caliente de cebada, cola de caballo, linaza y limón</p>
+                        <span class="menu-item-tag">Sin alcohol</span>
+                    </div>
+                    <div class="menu-item reveal-up">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Maracuyá Sour</h3>
+                            <span class="menu-item-price">€10.50</span>
+                        </div>
+                        <p class="menu-item-desc">Variación tropical del clásico con pisco y maracuyá fresca</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hours Section -->
+    <section id="horarios" class="section section-hours">
+        <div class="hours-bg">
+            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1920&q=80" alt="Ambiente nocturno del restaurante" loading="lazy">
+            <div class="hours-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hours-content reveal-up">
+                <span class="section-label section-label-light">Horarios</span>
+                <h2 class="section-title section-title-light">Te esperamos</h2>
+                <div class="hours-grid">
+                    <div class="hours-card">
+                        <div class="hours-card-icon">☀️</div>
+                        <h3>Almuerzo</h3>
+                        <div class="hours-time">
+                            <div class="hours-row">
+                                <span>Lunes a Viernes</span>
+                                <span>12:30 — 16:00</span>
+                            </div>
+                            <div class="hours-row">
+                                <span>Sábados y Domingos</span>
+                                <span>12:00 — 16:30</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hours-card">
+                        <div class="hours-card-icon">🌙</div>
+                        <h3>Cena</h3>
+                        <div class="hours-time">
+                            <div class="hours-row">
+                                <span>Lunes a Jueves</span>
+                                <span>19:30 — 23:00</span>
+                            </div>
+                            <div class="hours-row">
+                                <span>Viernes y Sábado</span>
+                                <span>19:30 — 00:00</span>
+                            </div>
+                            <div class="hours-row">
+                                <span>Domingos</span>
+                                <span>19:00 — 22:30</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hours-card hours-card-special">
+                        <div class="hours-card-icon">🎉</div>
+                        <h3>Eventos Privados</h3>
+                        <div class="hours-time">
+                            <p class="hours-special-text">Disponemos de espacios para celebraciones, eventos corporativos y reuniones privadas. Contáctanos para más información.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-testimonials">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-label">Opiniones</span>
+                <h2 class="section-title">Lo que dicen nuestros comensales</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial reveal-up">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"El mejor ceviche que he probado fuera de Lima. El ambiente es increíble y el servicio excepcional. Volveremos seguro."</p>
+                    <div class="testimonial-author">
+                        <span class="testimonial-name">María G.</span>
+                        <span class="testimonial-source">Google Reviews</span>
+                    </div>
+                </div>
+                <div class="testimonial reveal-up">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"El lomo saltado me transportó directamente a Perú. Los picarones de postre son una delicia. Local precioso con mucho encanto."</p>
+                    <div class="testimonial-author">
+                        <span class="testimonial-name">Carlos R.</span>
+                        <span class="testimonial-source">TripAdvisor</span>
+                    </div>
+                </div>
+                <div class="testimonial reveal-up">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Celebramos nuestro aniversario aquí y fue mágico. El pisco sour estaba perfecto y la atención del personal fue de primera."</p>
+                    <div class="testimonial-author">
+                        <span class="testimonial-name">Ana y Pedro</span>
+                        <span class="testimonial-source">Google Reviews</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Reservation Section -->
+    <section id="contacto" class="section section-contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info reveal-left">
+                    <span class="section-label">Contacto</span>
+                    <h2 class="section-title">Encuéntranos</h2>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <div>
+                                <h4>Dirección</h4>
+                                <p>Calle del Sabor, 42<br>28001 Madrid, España</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            <div>
+                                <h4>Teléfono</h4>
+                                <p>+34 912 345 678</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <div>
+                                <h4>Email</h4>
+                                <p>hola@amoramar.es</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-social">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="TikTok">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div id="reservar" class="contact-form-wrapper reveal-right">
+                    <div class="reservation-card">
+                        <h3>Reserva tu mesa</h3>
+                        <p class="reservation-subtitle">Te confirmaremos por email o WhatsApp</p>
+                        <form class="reservation-form" id="reservationForm">
+                            <div class="form-group">
+                                <label for="name">Nombre</label>
+                                <input type="text" id="name" name="name" placeholder="Tu nombre completo" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Teléfono</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+34 600 000 000">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="date">Fecha</label>
+                                    <input type="date" id="date" name="date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="time">Hora</label>
+                                    <select id="time" name="time" required>
+                                        <option value="">Seleccionar</option>
+                                        <option value="12:30">12:30</option>
+                                        <option value="13:00">13:00</option>
+                                        <option value="13:30">13:30</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="14:30">14:30</option>
+                                        <option value="15:00">15:00</option>
+                                        <option value="19:30">19:30</option>
+                                        <option value="20:00">20:00</option>
+                                        <option value="20:30">20:30</option>
+                                        <option value="21:00">21:00</option>
+                                        <option value="21:30">21:30</option>
+                                        <option value="22:00">22:00</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="guests">Comensales</label>
+                                <select id="guests" name="guests" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="1">1 persona</option>
+                                    <option value="2">2 personas</option>
+                                    <option value="3">3 personas</option>
+                                    <option value="4">4 personas</option>
+                                    <option value="5">5 personas</option>
+                                    <option value="6">6 personas</option>
+                                    <option value="7-8">7-8 personas</option>
+                                    <option value="9+">9+ personas</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Mensaje (opcional)</label>
+                                <textarea id="message" name="message" placeholder="Alergias, celebraciones, preferencias..." rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Solicitar Reserva</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/34912345678?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20una%20reserva%20en%20Amoramar" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" id="whatsappBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="whatsapp-tooltip">¡Escríbenos!</span>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="footer-logo">Amoramar</span>
+                    <p class="footer-tagline">Restaurante Peruano</p>
+                    <p class="footer-description">Donde el amor por la cocina se encuentra con los sabores del mar peruano.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#galeria">Galería</a></li>
+                        <li><a href="#carta">La Carta</a></li>
+                        <li><a href="#horarios">Horarios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Horarios</h4>
+                    <ul>
+                        <li>Lun - Vie: 12:30 - 16:00</li>
+                        <li>Sáb - Dom: 12:00 - 16:30</li>
+                        <li>Lun - Jue: 19:30 - 23:00</li>
+                        <li>Vie - Sáb: 19:30 - 00:00</li>
+                        <li>Dom: 19:00 - 22:30</li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>Calle del Sabor, 42</li>
+                        <li>28001 Madrid, España</li>
+                        <li>+34 912 345 678</li>
+                        <li>hola@amoramar.es</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Amoramar — Restaurante Peruano. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Gallery -->
+    <div class="gallery-modal" id="galleryModal">
+        <button class="modal-close" aria-label="Cerrar">&times;</button>
+        <img class="modal-img" id="modalImg" src="" alt="">
+        <p class="modal-caption" id="modalCaption"></p>
+    </div>
+
+    <!-- Reservation Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h3>¡Reserva Solicitada!</h3>
+            <p>Hemos recibido tu solicitud. Te confirmaremos por email o WhatsApp en las próximas horas.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('successModal').classList.remove('active')">Aceptar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

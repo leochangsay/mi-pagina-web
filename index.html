@@ -102,16 +102,17 @@ ul {
     position: relative;
 }
 
-/* --- Preloader --- */
+/* --- Preloader --- (hidden by default, no blocking) */
 #preloader {
     position: fixed;
     inset: 0;
     background: var(--color-secondary);
     z-index: 10000;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
+    opacity: 0;
+    visibility: hidden;
 }
 
 #preloader.hidden {
@@ -2377,15 +2378,14 @@ ul {
    Interactive Features
    =================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
+// Run immediately — script is at end of body, DOM is ready
+(function() {
 
-    // --- Preloader --- (hide quickly, don't wait for all images)
+    // --- Preloader --- hide immediately
     const preloader = document.getElementById('preloader');
     if (preloader) {
-        setTimeout(() => {
-            preloader.classList.add('hidden');
-            document.body.style.overflow = '';
-        }, 600);
+        preloader.classList.add('hidden');
+        document.body.style.overflow = '';
     }
 
     // --- Navbar scroll effect ---
@@ -2661,7 +2661,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         requestAnimationFrame(update);
     }
-});
+})();
 
 </script>
 </body>

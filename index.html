@@ -2385,14 +2385,19 @@ ul {
     <script>
 /* ===================================
    AMORAMAR — Interactive Features
-   Rewritten for maximum robustness
    =================================== */
 
-document.addEventListener('DOMContentLoaded', function() {
+// Run init immediately if DOM is ready, otherwise wait for it
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+        try { init(); } catch(e) { console.error('Init error:', e); forceRevealAll(); }
+    });
+} else {
+    // DOM already parsed (script is at end of body), run NOW
     try { init(); } catch(e) { console.error('Init error:', e); forceRevealAll(); }
-});
+}
 
-// Also run on load as fallback
+// Also run on load as final fallback
 window.addEventListener('load', function() {
     try { init(); } catch(e) { console.error('Load init error:', e); }
     // Safety net: force-reveal everything after load

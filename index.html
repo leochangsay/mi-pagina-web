@@ -756,7 +756,8 @@ ul {
     gap: 4px;
     margin-bottom: 50px;
     flex-wrap: wrap;
-    background: var(--color-cream);
+    background: var(--color-secondary);
+    border: 1px solid var(--color-border);
     border-radius: 60px;
     padding: 6px;
     max-width: 700px;
@@ -811,8 +812,8 @@ ul {
 .menu-item {
     padding: 28px;
     border-radius: 12px;
-    background: var(--color-cream);
-    border: 1px solid transparent;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     transition: all var(--transition-base);
     position: relative;
 }
@@ -2480,39 +2481,41 @@ ul {
         });
     });
 
-    // --- Gallery Modal ---
+    // --- Gallery Modal --- (safely guarded)
     const galleryModal = document.getElementById('galleryModal');
-    const modalImg = document.getElementById('modalImg');
-    const modalCaption = document.getElementById('modalCaption');
-    const modalClose = galleryModal.querySelector('.modal-close');
+    if (galleryModal) {
+        const modalImg = document.getElementById('modalImg');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalClose = galleryModal.querySelector('.modal-close');
 
-    galleryItems.forEach(item => {
-        item.addEventListener('click', () => {
-            const img = item.querySelector('img');
-            const caption = item.querySelector('.gallery-caption h4');
-            modalImg.src = img.src;
-            modalImg.alt = img.alt;
-            modalCaption.textContent = caption ? caption.textContent : '';
-            galleryModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                if (!img) return;
+                const caption = item.querySelector('.gallery-caption h4');
+                if (modalImg) { modalImg.src = img.src; modalImg.alt = img.alt; }
+                if (modalCaption) { modalCaption.textContent = caption ? caption.textContent : ''; }
+                galleryModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
         });
-    });
 
-    modalClose.addEventListener('click', closeModal);
-    galleryModal.addEventListener('click', (e) => {
-        if (e.target === galleryModal) closeModal();
-    });
+        if (modalClose) modalClose.addEventListener('click', closeGalleryModal);
+        galleryModal.addEventListener('click', (e) => {
+            if (e.target === galleryModal) closeGalleryModal();
+        });
 
-    function closeModal() {
-        galleryModal.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && galleryModal.classList.contains('active')) {
-            closeModal();
+        function closeGalleryModal() {
+            galleryModal.classList.remove('active');
+            document.body.style.overflow = '';
         }
-    });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && galleryModal.classList.contains('active')) {
+                closeGalleryModal();
+            }
+        });
+    }
 
     // --- Menu Tabs ---
     const menuTabs = document.querySelectorAll('.menu-tab');
@@ -2552,15 +2555,16 @@ ul {
 
     // --- WhatsApp Button ---
     const whatsappBtn = document.getElementById('whatsappBtn');
-
-    const showWhatsApp = () => {
-        if (window.scrollY > 400) {
-            whatsappBtn.classList.add('visible');
-        } else {
-            whatsappBtn.classList.remove('visible');
-        }
-    };
-    window.addEventListener('scroll', showWhatsApp, { passive: true });
+    if (whatsappBtn) {
+        const showWhatsApp = () => {
+            if (window.scrollY > 400) {
+                whatsappBtn.classList.add('visible');
+            } else {
+                whatsappBtn.classList.remove('visible');
+            }
+        };
+        window.addEventListener('scroll', showWhatsApp, { passive: true });
+    }
 
     // --- Reservation Form ---
     const reservationForm = document.getElementById('reservationForm');

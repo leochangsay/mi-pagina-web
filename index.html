@@ -1676,7 +1676,7 @@ ul {
             <a href="#hero" class="nav-logo">
                 <span class="nav-logo-text">Amoramar</span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" onclick="toggleMobileNav()">
                 <span></span><span></span><span></span>
             </button>
             <ul class="nav-menu" id="navMenu">
@@ -1795,10 +1795,10 @@ ul {
                 <p class="section-subtitle">Un recorrido visual por Amoramar</p>
             </div>
             <div class="gallery-filter">
-                <button class="filter-btn active" data-filter="all">Todos</button>
-                <button class="filter-btn" data-filter="local">El Local</button>
-                <button class="filter-btn" data-filter="platos">Platos</button>
-                <button class="filter-btn" data-filter="ambiente">Ambiente</button>
+                <button class="filter-btn active" data-filter="all" onclick="filterGallery(this)">Todos</button>
+                <button class="filter-btn" data-filter="local" onclick="filterGallery(this)">El Local</button>
+                <button class="filter-btn" data-filter="platos" onclick="filterGallery(this)">Platos</button>
+                <button class="filter-btn" data-filter="ambiente" onclick="filterGallery(this)">Ambiente</button>
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item gallery-item-wide" data-category="local">
@@ -1870,11 +1870,11 @@ ul {
                 <p class="section-subtitle">Selección de nuestros platos más emblemáticos</p>
             </div>
             <div class="menu-tabs">
-                <button class="menu-tab active" data-tab="entradas">Entradas</button>
-                <button class="menu-tab" data-tab="ceviches">Ceviches & Tiraditos</button>
-                <button class="menu-tab" data-tab="fondos">Platos de Fondo</button>
-                <button class="menu-tab" data-tab="postres">Postres</button>
-                <button class="menu-tab" data-tab="bebidas">Bebidas</button>
+                <button class="menu-tab active" data-tab="entradas" onclick="switchMenuTab(this)">Entradas</button>
+                <button class="menu-tab" data-tab="ceviches" onclick="switchMenuTab(this)">Ceviches &amp; Tiraditos</button>
+                <button class="menu-tab" data-tab="fondos" onclick="switchMenuTab(this)">Platos de Fondo</button>
+                <button class="menu-tab" data-tab="postres" onclick="switchMenuTab(this)">Postres</button>
+                <button class="menu-tab" data-tab="bebidas" onclick="switchMenuTab(this)">Bebidas</button>
             </div>
 
             <!-- Entradas -->
@@ -2385,351 +2385,179 @@ ul {
     <script>
 /* ===================================
    AMORAMAR — Interactive Features
+   Global functions called directly from onclick in HTML
    =================================== */
 
-// Run init immediately if DOM is ready, otherwise wait for it
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function() {
-        try { init(); } catch(e) { console.error('Init error:', e); forceRevealAll(); }
-    });
-} else {
-    // DOM already parsed (script is at end of body), run NOW
-    try { init(); } catch(e) { console.error('Init error:', e); forceRevealAll(); }
+/* ---- GLOBAL: Menu Tab Switching ---- */
+function switchMenuTab(clickedTab) {
+    var tabs = document.querySelectorAll('.menu-tab');
+    var panels = document.querySelectorAll('.menu-panel');
+    for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); }
+    for (var j = 0; j < panels.length; j++) { panels[j].classList.remove('active'); }
+    clickedTab.classList.add('active');
+    var panelId = 'panel-' + clickedTab.getAttribute('data-tab');
+    var panel = document.getElementById(panelId);
+    if (panel) {
+        panel.classList.add('active');
+        var items = panel.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+        for (var k = 0; k < items.length; k++) { items[k].classList.add('revealed'); }
+    }
 }
 
-// Also run on load as final fallback
-window.addEventListener('load', function() {
-    try { init(); } catch(e) { console.error('Load init error:', e); }
-    // Safety net: force-reveal everything after load
-    setTimeout(forceRevealAll, 500);
-});
-
-var _initialized = false;
-
-function forceRevealAll() {
-    document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right').forEach(function(el) {
-        el.classList.add('revealed');
-    });
+/* ---- GLOBAL: Gallery Filter ---- */
+function filterGallery(clickedBtn) {
+    var btns = document.querySelectorAll('.filter-btn');
+    var items = document.querySelectorAll('.gallery-item');
+    for (var i = 0; i < btns.length; i++) { btns[i].classList.remove('active'); }
+    clickedBtn.classList.add('active');
+    var filter = clickedBtn.getAttribute('data-filter');
+    for (var j = 0; j < items.length; j++) {
+        if (filter === 'all' || items[j].getAttribute('data-category') === filter) {
+            items[j].classList.remove('hidden');
+        } else {
+            items[j].classList.add('hidden');
+        }
+    }
 }
 
-function init() {
-    if (_initialized) return;
-    _initialized = true;
-
-    // --- Preloader --- hide immediately
-    var preloader = document.getElementById('preloader');
-    if (preloader) {
-        preloader.classList.add('hidden');
+/* ---- GLOBAL: Mobile Nav Toggle ---- */
+function toggleMobileNav() {
+    var toggle = document.getElementById('navToggle');
+    var menu = document.getElementById('navMenu');
+    if (!toggle || !menu) return;
+    var isOpen = menu.classList.contains('active');
+    if (isOpen) {
+        toggle.classList.remove('active');
+        menu.classList.remove('active');
         document.body.style.overflow = '';
+    } else {
+        toggle.classList.add('active');
+        menu.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+/* ---- GLOBAL: Force reveal all hidden elements ---- */
+function forceRevealAll() {
+    var els = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+    for (var i = 0; i < els.length; i++) { els[i].classList.add('revealed'); }
+}
+
+/* ---- Enhancement features (scroll effects, etc.) ---- */
+/* These run after DOM is ready but are NOT required for core functionality */
+(function() {
+    // Hide preloader
+    var preloader = document.getElementById('preloader');
+    if (preloader) { preloader.classList.add('hidden'); document.body.style.overflow = ''; }
+
+    // Force-reveal items in the initially active menu panel
+    var activePanel = document.querySelector('.menu-panel.active');
+    if (activePanel) {
+        var items = activePanel.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+        for (var i = 0; i < items.length; i++) { items[i].classList.add('revealed'); }
     }
 
-    // --- Navbar scroll effect ---
+    // Navbar scroll effect
     var navbar = document.getElementById('navbar');
     if (navbar) {
-        function handleScroll() {
-            if (window.scrollY > 80) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        }
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll();
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 80) { navbar.classList.add('scrolled'); }
+            else { navbar.classList.remove('scrolled'); }
+        }, { passive: true });
+        if (window.scrollY > 80) navbar.classList.add('scrolled');
     }
 
-    // ============================================
-    // --- MOBILE NAVIGATION (hamburger button) ---
-    // ============================================
-    var navToggle = document.getElementById('navToggle');
+    // Close mobile menu on link click
     var navMenu = document.getElementById('navMenu');
-
-    if (navToggle && navMenu) {
-        // Direct onclick as most reliable method
-        navToggle.onclick = function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            var isOpen = navMenu.classList.contains('active');
-            if (isOpen) {
-                navToggle.classList.remove('active');
-                navMenu.classList.remove('active');
-                document.body.style.overflow = '';
-            } else {
-                navToggle.classList.add('active');
-                navMenu.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            }
-        };
-
-        // Close menu when clicking a link
-        var navLinksInMenu = navMenu.querySelectorAll('.nav-link');
-        for (var i = 0; i < navLinksInMenu.length; i++) {
-            navLinksInMenu[i].addEventListener('click', function() {
-                navToggle.classList.remove('active');
+    if (navMenu) {
+        var links = navMenu.querySelectorAll('.nav-link');
+        for (var j = 0; j < links.length; j++) {
+            links[j].addEventListener('click', function() {
+                var toggle = document.getElementById('navToggle');
+                if (toggle) toggle.classList.remove('active');
                 navMenu.classList.remove('active');
                 document.body.style.overflow = '';
             });
         }
     }
 
-    // --- Smooth scroll for anchor links ---
-    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-        anchor.addEventListener('click', function(e) {
-            var targetId = anchor.getAttribute('href');
-            if (targetId === '#') return;
-            try {
-                var target = document.querySelector(targetId);
-                if (target) {
-                    e.preventDefault();
-                    var navHeight = navbar ? navbar.offsetHeight : 0;
-                    var targetPosition = target.getBoundingClientRect().top + window.scrollY - navHeight;
-                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
-                }
-            } catch(err) { /* invalid selector, ignore */ }
-        });
-    });
-
-    // --- Active nav link on scroll ---
-    var sections = document.querySelectorAll('section[id]');
-    var navLinks = document.querySelectorAll('.nav-link:not(.nav-cta)');
-
-    function updateActiveLink() {
-        var scrollPos = window.scrollY + 200;
-        sections.forEach(function(section) {
-            var top = section.offsetTop - 100;
-            var bottom = top + section.offsetHeight;
-            var id = section.getAttribute('id');
-            if (scrollPos >= top && scrollPos < bottom) {
-                navLinks.forEach(function(link) {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === '#' + id) {
-                        link.classList.add('active');
+    // Smooth scroll for anchor links
+    var anchors = document.querySelectorAll('a[href^="#"]');
+    for (var a = 0; a < anchors.length; a++) {
+        (function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                var targetId = anchor.getAttribute('href');
+                if (targetId === '#') return;
+                try {
+                    var target = document.querySelector(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        var navH = navbar ? navbar.offsetHeight : 0;
+                        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - navH, behavior: 'smooth' });
                     }
-                });
-            }
-        });
-    }
-    window.addEventListener('scroll', updateActiveLink, { passive: true });
-
-    // ========================
-    // --- GALLERY FILTER ---
-    // ========================
-    var filterBtns = document.querySelectorAll('.filter-btn');
-    var galleryItems = document.querySelectorAll('.gallery-item');
-
-    filterBtns.forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            filterBtns.forEach(function(b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            var filter = btn.dataset.filter;
-            galleryItems.forEach(function(item) {
-                if (filter === 'all' || item.dataset.category === filter) {
-                    item.classList.remove('hidden');
-                } else {
-                    item.classList.add('hidden');
-                }
+                } catch(err) {}
             });
-        });
-    });
+        })(anchors[a]);
+    }
 
-    // --- Gallery Modal ---
+    // Gallery modal
     var galleryModal = document.getElementById('galleryModal');
     if (galleryModal) {
         var modalImg = document.getElementById('modalImg');
         var modalCaption = document.getElementById('modalCaption');
         var modalClose = galleryModal.querySelector('.modal-close');
-
-        galleryItems.forEach(function(item) {
-            item.addEventListener('click', function() {
-                var img = item.querySelector('img');
-                if (!img) return;
-                var caption = item.querySelector('.gallery-caption h4');
-                if (modalImg) { modalImg.src = img.src; modalImg.alt = img.alt; }
-                if (modalCaption) { modalCaption.textContent = caption ? caption.textContent : ''; }
-                galleryModal.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            });
-        });
-
-        function closeGalleryModal() {
-            galleryModal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        if (modalClose) modalClose.addEventListener('click', closeGalleryModal);
-        galleryModal.addEventListener('click', function(e) {
-            if (e.target === galleryModal) closeGalleryModal();
-        });
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && galleryModal.classList.contains('active')) closeGalleryModal();
-        });
+        function closeModal() { galleryModal.classList.remove('active'); document.body.style.overflow = ''; }
+        if (modalClose) modalClose.addEventListener('click', closeModal);
+        galleryModal.addEventListener('click', function(e) { if (e.target === galleryModal) closeModal(); });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && galleryModal.classList.contains('active')) closeModal(); });
     }
 
-    // ========================================
-    // --- MENU TABS (Carta) ---
-    // ========================================
-    var menuTabs = document.querySelectorAll('.menu-tab');
-    var menuPanels = document.querySelectorAll('.menu-panel');
-
-    menuTabs.forEach(function(tab) {
-        tab.addEventListener('click', function() {
-            // Deactivate all tabs and panels
-            menuTabs.forEach(function(t) { t.classList.remove('active'); });
-            menuPanels.forEach(function(p) { p.classList.remove('active'); });
-
-            // Activate clicked tab
-            tab.classList.add('active');
-
-            // Activate corresponding panel
-            var panelId = 'panel-' + tab.getAttribute('data-tab');
-            var panel = document.getElementById(panelId);
-            if (panel) {
-                panel.classList.add('active');
-                // Force-reveal all items in this panel (they may have been hidden)
-                panel.querySelectorAll('.reveal-up, .reveal-left, .reveal-right').forEach(function(el) {
-                    el.classList.add('revealed');
-                });
-            }
-        });
-    });
-
-    // Also force-reveal items in the initially active panel
-    var activePanel = document.querySelector('.menu-panel.active');
-    if (activePanel) {
-        activePanel.querySelectorAll('.reveal-up, .reveal-left, .reveal-right').forEach(function(el) {
-            el.classList.add('revealed');
-        });
-    }
-
-    // ==============================
-    // --- SCROLL REVEAL ANIMATIONS ---
-    // ==============================
-    var revealElements = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
-
-    if ('IntersectionObserver' in window && revealElements.length > 0) {
-        // Only add the hiding class if IntersectionObserver is supported
+    // Scroll reveal (progressive enhancement only)
+    var revealEls = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+    if ('IntersectionObserver' in window && revealEls.length > 0) {
         document.documentElement.classList.add('js-reveal-ready');
-
-        var revealObserver = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    revealObserver.unobserve(entry.target);
+        var observer = new IntersectionObserver(function(entries) {
+            for (var i = 0; i < entries.length; i++) {
+                if (entries[i].isIntersecting) {
+                    entries[i].target.classList.add('revealed');
+                    observer.unobserve(entries[i].target);
                 }
-            });
+            }
         }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
-
-        revealElements.forEach(function(el) {
-            revealObserver.observe(el);
-        });
-
-        // SAFETY NET: force reveal everything after 3 seconds no matter what
+        for (var r = 0; r < revealEls.length; r++) { observer.observe(revealEls[r]); }
+        // Safety net
         setTimeout(forceRevealAll, 3000);
     }
-    // If IntersectionObserver is NOT supported, elements stay visible (no js-reveal-ready class)
 
-    // --- WhatsApp Button ---
-    var whatsappBtn = document.getElementById('whatsappBtn');
-    if (whatsappBtn) {
-        function showWhatsApp() {
-            if (window.scrollY > 400) {
-                whatsappBtn.classList.add('visible');
-            } else {
-                whatsappBtn.classList.remove('visible');
-            }
-        }
-        window.addEventListener('scroll', showWhatsApp, { passive: true });
-        showWhatsApp();
+    // WhatsApp button visibility
+    var waBtn = document.getElementById('whatsappBtn');
+    if (waBtn) {
+        function checkWA() { if (window.scrollY > 400) waBtn.classList.add('visible'); else waBtn.classList.remove('visible'); }
+        window.addEventListener('scroll', checkWA, { passive: true });
+        checkWA();
     }
 
-    // --- Reservation Form ---
-    var reservationForm = document.getElementById('reservationForm');
+    // Reservation form
+    var form = document.getElementById('reservationForm');
     var successModal = document.getElementById('successModal');
-
-    if (reservationForm) {
+    if (form) {
         var dateInput = document.getElementById('date');
-        if (dateInput) {
-            var today = new Date().toISOString().split('T')[0];
-            dateInput.setAttribute('min', today);
-        }
-
-        reservationForm.addEventListener('submit', function(e) {
+        if (dateInput) { dateInput.setAttribute('min', new Date().toISOString().split('T')[0]); }
+        form.addEventListener('submit', function(e) {
             e.preventDefault();
-            var requiredFields = reservationForm.querySelectorAll('[required]');
-            var isValid = true;
-
-            requiredFields.forEach(function(field) {
-                if (!field.value.trim()) {
-                    field.style.borderColor = '#e74c3c';
-                    isValid = false;
-                } else {
-                    field.style.borderColor = '';
-                }
-            });
-
-            if (isValid && successModal) {
-                successModal.classList.add('active');
-                reservationForm.reset();
+            var fields = form.querySelectorAll('[required]');
+            var valid = true;
+            for (var i = 0; i < fields.length; i++) {
+                if (!fields[i].value.trim()) { fields[i].style.borderColor = '#e74c3c'; valid = false; }
+                else { fields[i].style.borderColor = ''; }
             }
-        });
-
-        reservationForm.querySelectorAll('input, select, textarea').forEach(function(field) {
-            field.addEventListener('input', function() {
-                field.style.borderColor = '';
-            });
+            if (valid && successModal) { successModal.classList.add('active'); form.reset(); }
         });
     }
-
-    // Close success modal
     if (successModal) {
-        successModal.addEventListener('click', function(e) {
-            if (e.target === successModal) successModal.classList.remove('active');
-        });
+        successModal.addEventListener('click', function(e) { if (e.target === successModal) successModal.classList.remove('active'); });
     }
-
-    // --- Parallax for hero ---
-    var heroImg = document.querySelector('.hero-img');
-    if (heroImg && window.innerWidth > 768) {
-        window.addEventListener('scroll', function() {
-            var scrolled = window.scrollY;
-            if (scrolled < window.innerHeight) {
-                heroImg.style.transform = 'scale(' + (1.05 + scrolled * 0.0002) + ') translateY(' + (scrolled * 0.3) + 'px)';
-            }
-        }, { passive: true });
-    }
-
-    // --- Counter animation for stats ---
-    var stats = document.querySelectorAll('.stat-number');
-    if ('IntersectionObserver' in window) {
-        var statsObserver = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    var el = entry.target;
-                    var text = el.textContent;
-                    if (text.indexOf('+') === 0) {
-                        var num = parseInt(text.replace('+', ''));
-                        animateNumber(el, 0, num, '+');
-                    }
-                    statsObserver.unobserve(el);
-                }
-            });
-        }, { threshold: 0.5 });
-        stats.forEach(function(stat) { statsObserver.observe(stat); });
-    }
-
-    function animateNumber(el, start, end, prefix) {
-        var duration = 1500;
-        var startTime = performance.now();
-        function update(currentTime) {
-            var elapsed = currentTime - startTime;
-            var progress = Math.min(elapsed / duration, 1);
-            var eased = 1 - Math.pow(1 - progress, 3);
-            var current = Math.round(start + (end - start) * eased);
-            el.textContent = (prefix || '') + current;
-            if (progress < 1) requestAnimationFrame(update);
-        }
-        requestAnimationFrame(update);
-    }
-}
+})();
 </script>
 </body>
 </html>
